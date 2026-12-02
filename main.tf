@@ -14,6 +14,11 @@ resource "azurerm_management_lock" "this" {
   scope      = azurerm_user_assigned_identity.this.id
   lock_level = var.lock.kind
   notes      = var.lock.notes
+
+  # TEMPLATE: list every resource the module creates under the main resource.
+  # A ReadOnly lock blocks writes to them, so create the lock last and remove it
+  # first.
+  depends_on = [azurerm_role_assignment.this]
 }
 
 resource "azurerm_role_assignment" "this" {
